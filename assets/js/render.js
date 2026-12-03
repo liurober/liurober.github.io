@@ -44,7 +44,7 @@
     <div class="stat"><div class="stat-num">${s.num}</div><div class="stat-label">${s.label}</div></div>`).join(''));
   fill('wins-list', C.wins.map((w) => `<li><strong>${w.title}</strong> ${w.text}</li>`).join(''));
 
-  // PROJECTS — home cards
+  // PROJECTS — home cards (plain links to the case studies)
   fill('projects-cards', C.projects.map((p) => `
     <a class="project" href="projects.html#${p.id}">
       <div class="project-tag">${p.tag}</div>
@@ -64,6 +64,7 @@
       ${p.story ? `<h3>Why I built it</h3><p>${p.story}</p>` : ''}
       ${p.how ? `<h3>How it works</h3><p>${p.how}</p>` : ''}
       ${p.result ? `<h3>Result</h3><p>${p.result}</p>` : ''}
+      ${p.demo ? `<div class="demo" data-demo="${p.demo}" data-demo-slot></div>` : ''}
       ${chips(p.chips)}
       ${p.link ? `<a class="btn btn-primary detail-link" href="${p.link.url}" target="_blank" rel="noopener">${p.link.label} →</a>` : ''}
     </article>`).join(''));

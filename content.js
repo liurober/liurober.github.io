@@ -15,7 +15,7 @@ window.CONTENT = {
   // ---------- Hero (first screen) ----------
   hero: {
     eyebrow: "Operations & Strategy · Program Management",
-    headline: "I turn slow, manual processes into systems and frameworks that scale, like cutting a 144-day deal cycle to <em>20.</em>",
+    headline: "I turn slow, manual processes into systems and frameworks that scale, like cutting a <em>144-day deal cycle to 20.</em>",
     lede: "I'm Rob Liu. For 7 years at Amazon, I've redesigned slow processes, automated the manual work, and launched programs from zero to one.",
   },
 
@@ -185,6 +185,7 @@ window.CONTENT = {
       story: "As the Seller-led Program rolled out globally, sellers needed faster answers to deal questions.",
       how: "I built and deployed DealPal, an AI chatbot for seller support, as part of the AI-powered tooling around the program.",
       result: "DealPal reduced manual bottlenecks and helped accelerate global seller enablement.",
+      demo: "dealpal",
     },
     {
       id: "deal-tracker",
@@ -196,6 +197,7 @@ window.CONTENT = {
       story: "Leadership needed a clear view of closed deals and whether the seller-led framework was actually being used. Tracking that used to depend on manual data pulls.",
       how: "At AWS, I developed automated reporting pipelines for closed deal analytics. At Amazon Leo, I built an executive-facing reporting cadence (WBR/MBR/CPR) covering deal velocity, approval cycle times, and cross-vertical program performance.",
       result: "The pipelines eliminated manual data pulls and let leadership monitor monthly adoption trends and framework performance. Reporting kept approval cycle times visible, and those times were maintained at 2.1 business days.",
+      demo: "tracker",
     },
     {
       id: "deal-qualification",
@@ -207,6 +209,18 @@ window.CONTENT = {
       story: "Manual qualification checks were a bottleneck as sellers adopted the new deal framework across countries.",
       how: "I built and deployed Deal Qualification as part of the same AI-powered tooling as DealPal.",
       result: "Deal Qualification reduced manual bottlenecks and helped accelerate global seller enablement.",
+      demo: "qualify",
+    },
+    {
+      id: "ai-chief-of-staff",
+      tag: "AI Agent Team",
+      title: "AI Chief of Staff Team",
+      summary: "A team of 10 specialized AI agents, led by a chief of staff agent, that runs my inbox, job search, finances, and family logistics.",
+      chips: ["Grok", "Multi-agent", "Gmail", "Google Calendar", "Automation"],
+      story: "Between a demanding job, a job search, and a new baby, my inbox and to-do list were running me. I didn't need another chatbot. I needed an operating model, so I built a team the way I'd build one at work, with a chief of staff and specialists who each own a lane.",
+      how: "A Chief of Staff agent triages my inbox at 8am, noon, and 4pm, flags what needs me, and routes work to specialist agents: Career, Money, Spending, Home, Writer, Research, and more. Each agent has its own scope, memory, and scheduled routines, and they hand work to each other instead of duplicating it. Built on Grok with Gmail, Google Calendar, and Google Drive connected.",
+      result: "10 agents and 3 daily inbox triages, plus a daily job-alert digest, an evening planning check-in, and a Friday weekly review, all running on their own.",
+      demo: "cos",
     },
     {
       id: "research-agent",
@@ -218,6 +232,7 @@ window.CONTENT = {
       how: "Multi-source web research → a NotebookLM notebook → audio overview, slides, and study guide → a structured note in Obsidian. Python + Claude, one command.",
       result: "30+ topics researched in my first 2 months.",
       link: { label: "View on GitHub", url: "https://github.com/liurober/research-agent" },
+      demo: "research",
     },
   ],
 
