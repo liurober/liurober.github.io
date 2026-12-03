@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rob Liu — Operations, Strategy & Program Management</title>
+  <meta name="description" content="Rob Liu — operations and program leader at Amazon. Process redesign, zero-to-one programs, and AI automation.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <canvas id="waves" aria-hidden="true"></canvas>
+
+  <header class="nav">
+    <a href="index.html#top" class="logo">RL<span>.</span></a>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#accomplishments">Impact</a>
+      <a href="projects.html">Projects</a>
+      <a href="#stack">Stack</a>
+      <a href="#contact" class="nav-cta">Contact</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <p class="eyebrow" id="hero-eyebrow"></p>
+      <h1 id="hero-headline"></h1>
+      <p class="lede" id="hero-lede"></p>
+      <div class="hero-actions">
+        <a href="projects.html" class="btn btn-primary">View projects</a>
+        <a href="#contact" class="btn btn-ghost">Get in touch</a>
+      </div>
+    </section>
+
+    <section id="about" class="section reveal">
+      <div class="section-label"><span></span> Who I am</div>
+      <div class="about-grid">
+        <div class="about-photo-wrap"><img id="about-photo" alt="Portrait of Rob Liu" width="600" height="600"></div>
+        <div>
+          <h2 id="about-heading"></h2>
+          <div class="about-copy" id="about-copy"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience" class="section reveal">
+      <div class="section-label"><span></span> Career path</div>
+      <h2>Experience</h2>
+      <ol class="timeline" id="experience-list"></ol>
+      <h3 class="subhead">Education</h3>
+      <ol class="timeline" id="education-list"></ol>
+    </section>
+
+    <section id="capabilities" class="section reveal">
+      <div class="section-label"><span></span> What I do</div>
+      <h2>Capabilities</h2>
+      <div class="cards cards-3" id="capabilities-list"></div>
+    </section>
+
+    <section id="accomplishments" class="section reveal">
+      <div class="section-label"><span></span> Impact</div>
+      <h2>Accomplishments</h2>
+      <div class="stats" id="stats-list"></div>
+      <ul class="wins" id="wins-list"></ul>
+    </section>
+
+    <section id="projects" class="section reveal">
+      <div class="section-label"><span></span> Selected work</div>
+      <h2>Projects</h2>
+      <div class="cards cards-2" id="projects-cards"></div>
+    </section>
+
+    <section id="stack" class="section reveal">
+      <div class="section-label"><span></span> Toolkit</div>
+      <h2>Tech stack &amp; tools</h2>
+      <div class="stack" id="stack-list"></div>
+    </section>
+
+    <section id="learnings" class="section reveal">
+      <div class="section-label"><span></span> What I've learned</div>
+      <h2>Learnings</h2>
+      <ol class="learnings" id="learnings-list"></ol>
+    </section>
+
+    <section id="contact" class="section contact reveal">
+      <div class="section-label"><span></span> Contact</div>
+      <h2 id="contact-heading"></h2>
+      <p class="lede" id="contact-sub"></p>
+      <div class="hero-actions" id="contact-actions"></div>
+      <p class="contact-email" id="contact-email"></p>
+    </section>
+  </main>
+
+  <footer class="footer">© <span id="year"></span> Rob Liu · <span id="footer-location"></span></footer>
+
+  <script src="content.js"></script>
+  <script src="assets/js/render.js"></script>
+  <script src="assets/js/waves.js"></script>
+</body>
+</html>
