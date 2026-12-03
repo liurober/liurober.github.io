@@ -37,7 +37,7 @@
 
   // CAPABILITIES
   fill('capabilities-list', C.capabilities.map((c) => `
-    <article class="card"><div class="card-icon">◆</div><h3>${c.title}</h3><p>${c.text}</p></article>`).join(''));
+    <article class="card"><div class="card-icon">◆</div><h3>${c.title}</h3><p>${c.text}</p>${c.proof ? `<p class="card-proof">${c.proof}</p>` : ''}</article>`).join(''));
 
   // ACCOMPLISHMENTS
   fill('stats-list', C.stats.map((s) => `

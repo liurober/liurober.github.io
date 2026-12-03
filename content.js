@@ -15,16 +15,16 @@ window.CONTENT = {
   // ---------- Hero (first screen) ----------
   hero: {
     eyebrow: "Operations & Strategy · Program Management",
-    headline: "I take on hard problems and build the processes that make them <em>easy.</em>",
+    headline: "I cut deal cycles from 144 days to 20 <em>and build the AI tools that keep them fast.</em>",
     lede: "I'm Rob Liu. For 7 years at Amazon, I've redesigned slow processes, automated the manual work, and launched programs from zero to one.",
   },
 
   // ---------- About ----------
   about: {
-    heading: "9+ years turning complexity into systems that scale.",
+    heading: "10 years turning complexity into systems that scale.",
     photo: "assets/img/headshot.jpg",
     paragraphs: [
-      "I'm an operations and program leader who builds programs from scratch, fixes the processes that slow teams down, and automates the manual work in between — from Kaiser Permanente to AWS to Amazon Leo.",
+      "I'm an operations and program leader who builds programs from scratch, fixes the processes that slow teams down, and automates the manual work in between — from Kaiser Permanente to AWS to Amazon Leo (fka Project Kuiper).",
       "I started in finance (B.S. UC Riverside, MBA Pepperdine), which taught me to spot the inefficiency hiding in the numbers. At AWS I moved from billing analytics into deal operations and led a team across APJ and the Americas. Today at Amazon Leo, I run the global deal framework that cut deal cycle time by 86%.",
       "Outside work, I'm an avid reader, a home cook who loves good food, an investor, and a new dad. I speak English and Mandarin natively.",
     ],
@@ -35,12 +35,13 @@ window.CONTENT = {
     {
       dates: "May 2024 — Present",
       title: "Technical Business Developer III, Deal Desk Manager (Programs)",
-      org: "Amazon Leo",
+      org: "Amazon Leo (fka Project Kuiper)",
       summary: "Built and lead the global deal acceleration program for Amazon's satellite broadband business.",
       highlights: [
-        "Architected the Seller-led Program across 10 countries (roadmap to 25+), cutting deal cycle time from 144 to 20 days (−86%)",
-        "Drove 60% adoption within one year; built AI tooling including an AI assistant for seller support",
-        "Owned Director-level programs; authored PRFAQs, business reviews, and leadership reporting (WBR/MBR)",
+        "Architected the Seller-led Program across 10 countries (roadmap to 25+), cutting deal cycle time from 144 to 20 days (−86%) while maintaining compliance across Finance, Legal, Accounting, and Tax",
+        "Drove 60% program adoption within one year",
+        "Built AI-powered tooling including DealPal (seller-support chatbot) and Deal Qualification",
+        "Defined Salesforce automation requirements (quote workflow, intake, approval engine, Contract Central) and built WBR/MBR/CPR reporting, with approval cycle times at 2.1 business days",
       ],
       current: true,
     },
@@ -48,28 +49,30 @@ window.CONTENT = {
       dates: "Aug 2021 — May 2024",
       title: "Technical Business Developer III, Team Lead",
       org: "Amazon Web Services",
-      summary: "Led a 4-person team across APJ and the Americas driving revenue and deal velocity for AWS Private Pricing.",
+      summary: "Led a 4-person team (3 APJ, 1 Americas) driving revenue and deal velocity for AWS Private Pricing. Promoted to people manager in Q1 2024.",
       highlights: [
-        "Scaled public sector seller-led mix from 0% to 35% in 18 months",
-        "Improved the pricing tool with engineering: ~800 hours saved per year, 28% fewer user errors",
-        "Promoted to people manager; grew 2 people to promotion",
+        "Scaled public sector seller-led mix from 0% to 35% in 18 months, expanding across government procurement vehicles (Victoria State, New Zealand, JWCC, Nimbus)",
+        "Improved the Private Pricing Request tool (Genesis/CPQ) with engineering: ~800 hours saved per year, 28% fewer user errors",
+        "Developed automated reporting pipelines for closed deal analytics, eliminating manual data pulls",
+        "Promoted 1 direct report (L5→L6) and coached 2 associates to promotion (L4→L5); conducted 20+ interviews and led cross-regional training",
       ],
     },
     {
       dates: "Sep 2019 — Aug 2021",
       title: "Senior Sales Analyst, Custom Billing",
       org: "Amazon Web Services",
-      summary: "Ran complex billing for large enterprise accounts under custom contracts.",
+      summary: "Managed complex billing operations for large enterprise accounts under custom contracts.",
       highlights: [
-        "Built SQL/Excel analytics and executive reports for multi-million-dollar accounts",
-        "Led a taskforce that improved contract data accuracy and reduced escalations",
+        "Built custom Excel and SQL analytics and executive reports for multi-million-dollar accounts",
+        "Led the Compute team taskforce, improving data accuracy for contractual terms and mitigating escalation risk",
+        "Identified and implemented automation opportunities across billing workflows, reducing manual processing",
       ],
     },
     {
       dates: "Oct 2016 — Sep 2019",
       title: "Accountant / Financial Analyst",
       org: "Kaiser Permanente",
-      summary: "Monthly close, reconciliations, and compliance reporting.",
+      summary: "Managed monthly close (24 journal entries and 40 account reconciliations), GAAP compliance, and financial reporting.",
       highlights: [
         "Automated government reporting with Power Query + SQL: 75% more efficient, 90% less data-entry time",
       ],
@@ -83,25 +86,68 @@ window.CONTENT = {
 
   // ---------- Capabilities ----------
   capabilities: [
-    { title: "Zero-to-One Programs", text: "Designing and launching new programs and global frameworks — from the first PRFAQ to multi-country adoption." },
-    { title: "Process Redesign", text: "Mapping slow workflows end to end, removing bottlenecks, and cutting cycle time without breaking compliance." },
-    { title: "Automation & AI", text: "Replacing manual work with SQL, Python, Salesforce automation, and AI tools." },
-    { title: "Stakeholder Alignment", text: "Getting Finance, Legal, Tax, Engineering, and Sales leaders to one decision — up to Director and VP level." },
-    { title: "Executive Communication", text: "PRFAQs, narratives, and business reviews that turn complexity into decisions." },
-    { title: "Building Teams", text: "Leading cross-regional teams, mentoring people to promotion, and running hiring and training." },
+    {
+      title: "Deal Desk & Deal Velocity",
+      text: "Designing the paths that get deals from request to close — global frameworks, approval flows, and the operating cadence that keeps cycle time down.",
+      proof: "Cut Amazon Leo deal cycle time from 144 days to 20 (−86%), with approval cycles maintained at 2.1 business days.",
+    },
+    {
+      title: "CPQ / Quote-to-Cash",
+      text: "Improving quote, intake, approval, and contract systems so sellers can price and close without manual workarounds.",
+      proof: "Partnered with engineering on the AWS Private Pricing Request tool (Genesis/CPQ): ~800 hours saved per year, 28% fewer user errors. Defined Salesforce quote workflow, automated intake, approval engine, and Contract Central requirements at Leo.",
+    },
+    {
+      title: "AI Operations",
+      text: "Building AI tooling that takes manual bottlenecks out of deal operations and speeds up seller enablement.",
+      proof: "Built and deployed DealPal, an AI chatbot for seller support, and Deal Qualification.",
+    },
+    {
+      title: "Zero-to-One Programs",
+      text: "Standing up new programs and global frameworks — from the first PRFAQ to multi-country adoption — and owning them at Director level.",
+      proof: "Launched the Seller-led Program in 10 countries (roadmap to 25+), reaching 60% adoption in year one.",
+    },
+    {
+      title: "Process Redesign",
+      text: "Mapping slow workflows end to end, removing bottlenecks, and cutting cycle time without breaking compliance.",
+      proof: "Rebuilt Leo deal paths while maintaining full compliance across Finance, Legal, Accounting, and Tax. At Kaiser, automated government reporting: 75% more efficient, 90% less data-entry time.",
+    },
+    {
+      title: "Teams & Stakeholder Alignment",
+      text: "Leading cross-regional teams and getting Finance, Legal, Tax, Engineering, and Sales leaders — up to Director, VP, and C-suite — to one decision.",
+      proof: "Led a 4-person APJ and Americas team; promoted to people manager in Q1 2024. Promoted 1 direct report (L5→L6), coached 2 associates to promotion (L4→L5), and conducted 20+ interviews.",
+    },
   ],
 
   // ---------- Accomplishments ----------
   stats: [
     { num: "86%", label: "faster deal cycle (144 → 20 days)" },
     { num: "60%", label: "program adoption in year one" },
+    { num: "0→35%", label: "public sector seller-led mix in 18 months" },
+    { num: "~800 hrs", label: "saved per year through Genesis/CPQ improvements" },
+    { num: "$200M+", label: "measurable revenue impact" },
     { num: "10", label: "countries launched (roadmap to 25+)" },
-    { num: "~800 hrs", label: "saved per year through tool improvements" },
   ],
   wins: [
-    { title: "Turned a 144-day deal process into a 20-day one.", text: "Deals at Amazon Leo were stuck in approval loops across Finance, Legal, and Tax. I designed the Seller-led Program, a global framework giving sellers pre-approved paths. Cycle time dropped 86%, with 60% adoption within a year." },
-    { title: "Built public sector adoption from zero.", text: "At AWS, public sector sellers weren't using the self-serve pricing framework. I expanded it across government procurement vehicles and trained regional teams. Seller-led mix grew from 0% to 35% in 18 months." },
-    { title: "Automated my way out of manual reporting.", text: "At Kaiser, government reports took days of manual data entry. I rebuilt the workflow in Power Query and SQL — cutting data-entry time 90% and making reporting 75% more efficient." },
+    {
+      title: "Turned a 144-day deal process into a 20-day one.",
+      text: "Deals at Amazon Leo were stuck in long cycles across Finance, Legal, Accounting, and Tax. I designed the Seller-led Program, a global framework with pre-approved paths, and launched it across 10 countries. Cycle time dropped 86%, to 20 days, with 60% adoption in year one.",
+    },
+    {
+      title: "Built public sector adoption from zero.",
+      text: "At AWS, public sector sellers weren't using the self-serve pricing framework. I expanded it across government procurement vehicles (Victoria State, New Zealand, JWCC, Nimbus) and trained regional teams. Seller-led mix grew from 0% to 35% in 18 months.",
+    },
+    {
+      title: "Made the CPQ pricing tool faster and more accurate.",
+      text: "Sellers were losing time and introducing errors in AWS's Private Pricing Request tool (Genesis/CPQ). I partnered with engineering on UX improvements that saved ~800 hours a year and cut user errors 28%. At Amazon Leo, I defined Salesforce quote workflow, automated intake, approval engine, and Contract Central requirements.",
+    },
+    {
+      title: "Built AI tooling so sellers could move without waiting.",
+      text: "Manual questions and qualification checks were slowing global seller enablement. I built and deployed DealPal, an AI chatbot for seller support, and Deal Qualification, reducing manual bottlenecks.",
+    },
+    {
+      title: "Automated my way out of manual reporting.",
+      text: "At Kaiser, government reports took days of manual data entry. I rebuilt the workflow in Power Query and SQL — cutting data-entry time 90% and making reporting 75% more efficient.",
+    },
   ],
 
   // ---------- Projects ----------
@@ -111,25 +157,56 @@ window.CONTENT = {
       id: "seller-led",
       tag: "Program",
       title: "Amazon Leo Seller-Led Program",
-      summary: "A global deal acceleration framework that cut deal cycle time 86% across 10 countries.",
+      summary: "A global deal acceleration framework that cut deal cycle time 86%, from 144 days to 20, across 10 countries.",
       chips: ["Program design", "Go-to-market", "Process redesign"],
-      placeholder: true,
+      placeholder: false,
+      story: "Deals at Amazon Leo were stuck in long approval cycles across Finance, Legal, Accounting, and Tax. I set out to design a global deal acceleration framework that would let sellers move faster while staying fully compliant.",
+      how: "I architected and launched the Seller-led Program, a global framework giving sellers pre-approved paths, spanning 10 countries with a roadmap to 25+. I also authored deal guidelines, seller training, and SOPs across 6+ workstreams.",
+      result: "Deal cycle time dropped from 144 days to 20 (−86%) while maintaining full compliance. The program reached 60% adoption within one year. Approval cycle times were maintained at 2.1 business days.",
     },
     {
-      id: "deal-chat",
+      id: "aws-leo-cpq",
+      tag: "CPQ",
+      title: "AWS / Leo CPQ",
+      summary: "CPQ and quote-to-cash work across AWS and Amazon Leo: Genesis/CPQ UX improvements (~800 hours a year, 28% fewer errors) and Salesforce quote, intake, and approval automation.",
+      chips: ["Genesis/CPQ", "Salesforce", "Quote-to-cash"],
+      placeholder: false,
+      story: "Sellers were losing time and introducing errors in quote and pricing tools, and deal intake and approvals still depended on manual steps.",
+      how: "At AWS, I drove product improvements to the Private Pricing Request tool (Genesis/CPQ), partnering with engineering to deliver UX enhancements. At Amazon Leo, I defined end-to-end Salesforce automation requirements — quote workflow, automated intake, approval engine, and Contract Central — partnering with engineering to deliver scalable deal infrastructure.",
+      result: "The AWS Genesis/CPQ improvements saved ~800 hours annually and reduced user errors by 28%. At Leo, the Salesforce CPQ and quote-to-cash work became the deal infrastructure under the Seller-led Program.",
+    },
+    {
+      id: "dealpal",
       tag: "AI Tool",
-      title: "Deal Chat Bot",
-      summary: "An AI assistant that answers seller deal questions instantly.",
+      title: "DealPal",
+      summary: "An AI chatbot for seller support, built to answer deal questions and speed up global seller enablement.",
       chips: ["LLM", "Knowledge base", "Self-serve"],
-      placeholder: true,
+      placeholder: false,
+      story: "As the Seller-led Program rolled out globally, sellers needed faster answers to deal questions.",
+      how: "I built and deployed DealPal, an AI chatbot for seller support, as part of the AI-powered tooling around the program.",
+      result: "DealPal reduced manual bottlenecks and helped accelerate global seller enablement.",
     },
     {
       id: "deal-tracker",
       tag: "Tooling",
       title: "Close Deal Tracker",
-      summary: "Real-time visibility into closed deals and program adoption.",
+      summary: "Automated closed-deal analytics and executive reporting so leadership can see adoption, velocity, and approval times.",
       chips: ["Reporting", "Automation", "Visibility"],
-      placeholder: true,
+      placeholder: false,
+      story: "Leadership needed a clear view of closed deals and whether the seller-led framework was actually being used. Tracking that used to depend on manual data pulls.",
+      how: "At AWS, I developed automated reporting pipelines for closed deal analytics. At Amazon Leo, I built an executive-facing reporting cadence (WBR/MBR/CPR) covering deal velocity, approval cycle times, and cross-vertical program performance.",
+      result: "The pipelines eliminated manual data pulls and let leadership monitor monthly adoption trends and framework performance. Reporting kept approval cycle times visible, and those times were maintained at 2.1 business days.",
+    },
+    {
+      id: "deal-qualification",
+      tag: "AI Tool",
+      title: "Deal Qualification",
+      summary: "An automated check that qualifies deals and reduces manual bottlenecks.",
+      chips: ["AI", "Automation", "Deal desk"],
+      placeholder: false,
+      story: "Manual qualification checks were a bottleneck as sellers adopted the new deal framework across countries.",
+      how: "I built and deployed Deal Qualification as part of the same AI-powered tooling as DealPal.",
+      result: "Deal Qualification reduced manual bottlenecks and helped accelerate global seller enablement.",
     },
     {
       id: "research-agent",
@@ -148,14 +225,14 @@ window.CONTENT = {
   stack: [
     { group: "Data & Automation", items: ["SQL", "Python", "Excel (advanced)", "Power Query", "Data visualization"] },
     { group: "Deal & Revenue Systems", items: ["Salesforce (CPQ/CRM)", "Quote-to-contract workflows", "Pricing tools"] },
-    { group: "AI", items: ["Claude / Claude Code", "ChatGPT", "Grok", "OpenClaw", "NotebookLM", "AI agents & chatbots"] },
+    { group: "AI", items: ["Claude / Claude Code", "ChatGPT", "Grok", "OpenClaw (open-source AI agent framework)", "NotebookLM", "AI agents & chatbots"] },
     { group: "Program & Collaboration", items: ["JIRA", "PRFAQ / 6-pagers", "OKR planning"] },
   ],
 
   // ---------- Learnings (hidden while show.learnings = false) ----------
   learnings: [
     { title: "Fix the process, not the deal.", text: "Expediting one deal helps once. Redesigning the path helps every deal after it." },
-    { title: "Adoption beats design.", text: "A framework nobody uses is worth zero. Training, docs, and making it easy got us to 60%." },
+    { title: "Adoption beats design.", text: "A framework nobody uses is worth zero. Training, docs, and making it easy got us to 60% adoption in year one." },
     { title: "Write it down to get alignment.", text: "A clear PRFAQ gets Finance, Legal, and Sales to one decision faster than ten meetings." },
     { title: "Automate the work you hate first.", text: "From Power Query at Kaiser to AI agents today — the tedious tasks are where the biggest time savings are." },
   ],
@@ -163,7 +240,7 @@ window.CONTENT = {
   // ---------- Contact ----------
   contact: {
     heading: "Let's build something that runs better.",
-    sub: "Open to conversations about operations, program leadership, and applied AI.",
+    sub: "Open to deal desk, CPQ / quote-to-cash, and AI operations program leadership roles.",
     linkedin: "https://www.linkedin.com/in/robert-liu-mba-159734b5",
     github: "https://github.com/liurober",
     emailUser: "liu.robert89",     // split so spam bots can't scrape it
