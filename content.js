@@ -168,7 +168,7 @@ window.CONTENT = {
     github: "https://github.com/liurober",
     emailUser: "liu.robert89",     // split so spam bots can't scrape it
     emailDomain: "gmail.com",
-    resume: "",   // add a PDF at assets/resume/Robert_Liu_Resume.pdf, then put that path here
+    resume: "assets/resume/Robert_Liu_Resume.pdf",   // set to "" to hide the download button
     location: "Seattle, WA",
   },
 };
