@@ -15,7 +15,7 @@ window.CONTENT = {
   // ---------- Hero (first screen) ----------
   hero: {
     eyebrow: "Operations & Strategy · Program Management",
-    headline: "I cut deal cycles from 144 days to 20 <em>and build the AI tools that keep them fast.</em>",
+    headline: "I turn slow, manual processes into systems and frameworks that scale, like cutting a 144-day deal cycle to <em>20.</em>",
     lede: "I'm Rob Liu. For 7 years at Amazon, I've redesigned slow processes, automated the manual work, and launched programs from zero to one.",
   },
 
