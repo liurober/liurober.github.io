@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Close Deal Tracker — Rob Liu</title>
+  <meta name="description" content="Sample closed-deal dashboard: revenue, velocity, and month-over-month analytics. Anonymized and illustrative.">
+  <link rel="canonical" href="https://liurober.github.io/close-deal-tracker.html">
+  <meta property="og:title" content="Close Deal Tracker — Rob Liu">
+  <meta property="og:description" content="Sample closed-deal dashboard: revenue, velocity, and month-over-month analytics. Anonymized and illustrative.">
+  <meta property="og:image" content="https://liurober.github.io/assets/img/headshot.jpg">
+  <meta property="og:url" content="https://liurober.github.io/close-deal-tracker.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://liurober.github.io/assets/img/headshot.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <canvas id="waves" aria-hidden="true"></canvas>
+
+  <header class="nav">
+    <a href="index.html#top" class="logo">RL<span>.</span></a>
+    <nav>
+      <a href="index.html#about">About</a>
+      <a href="index.html#experience">Experience</a>
+      <a href="index.html#accomplishments">Impact</a>
+      <a href="projects.html" class="active">Projects</a>
+      <a href="index.html#stack">Stack</a>
+      <a href="index.html#contact" class="nav-cta">Contact</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="page-head">
+      <a href="projects.html#deal-tracker" class="back">← Back to projects</a>
+      <div class="section-label"><span></span> Close Deal Tracker</div>
+      <h1>Close Deal Tracker</h1>
+      <p class="lede">A sample view of closed-deal analytics — revenue, velocity, and month-over-month comparisons. Figures are anonymized and illustrative.</p>
+    </section>
+    <section class="dashboard-wrap reveal">
+      <div class="demo" data-demo="tracker" data-demo-slot></div>
+    </section>
+  </main>
+
+  <footer class="footer">© <span id="year"></span> Rob Liu · <span id="footer-location"></span></footer>
+
+  <script src="content.js"></script>
+  <script src="assets/js/render.js"></script>
+  <script src="assets/js/demos.js"></script>
+  <script src="assets/js/waves.js"></script>
+</body>
+</html>

@@ -141,7 +141,8 @@ window.CONTENT = {
       text: "Sellers were losing time and introducing errors in AWS's Private Pricing Request tool (Genesis/CPQ). I partnered with engineering on UX improvements that saved ~800 hours a year and cut user errors 28%. At Amazon Leo, I defined Salesforce quote workflow, automated intake, approval engine, and Contract Central requirements.",
     },
     {
-      title: "Built AI tooling so sellers could move without waiting.",
+      id: "sales-enablement",
+      title: "Sales Enablement.",
       text: "Manual questions and qualification checks were slowing global seller enablement. I built and deployed DealPal, an AI chatbot for seller support, and Deal Qualification, reducing manual bottlenecks.",
     },
     {
@@ -197,7 +198,8 @@ window.CONTENT = {
       story: "Leadership needed a clear view of closed deals and whether the seller-led framework was actually being used. Tracking that used to depend on manual data pulls.",
       how: "At AWS, I developed automated reporting pipelines for closed deal analytics. At Amazon Leo, I built an executive-facing reporting cadence (WBR/MBR/CPR) covering deal velocity, approval cycle times, and cross-vertical program performance.",
       result: "The pipelines eliminated manual data pulls and let leadership monitor monthly adoption trends and framework performance. Reporting kept approval cycle times visible, and those times were maintained at 2.1 business days.",
-      demo: "tracker",
+      demo: "tracker-teaser",
+      demoPage: "close-deal-tracker.html",
     },
     {
       id: "deal-qualification",
