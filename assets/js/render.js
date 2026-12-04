@@ -118,7 +118,8 @@
   // ACCOMPLISHMENTS
   fill('stats-list', C.stats.map((s) => `
     <div class="stat"><div class="stat-num">${s.num}</div><div class="stat-label">${s.label}</div></div>`).join(''));
-  fill('wins-list', C.wins.map((w) => `<li${w.id ? ` id="${w.id}"` : ''}><strong>${w.title}</strong> ${w.text}</li>`).join(''));
+  if (!C.wins || !C.wins.length) { hide('wins-list'); }
+  else fill('wins-list', C.wins.map((w) => `<li${w.id ? ` id="${w.id}"` : ''}><strong>${w.title}</strong> ${w.text}</li>`).join(''));
 
   // PROJECTS — home cards (plain links to the case studies)
   fill('projects-cards', C.projects.map((p) => `
@@ -191,7 +192,16 @@
     <a href="${k.github}" class="btn btn-ghost" target="_blank" rel="noopener">GitHub</a>
     ${k.resume ? `<a href="${k.resume}" class="btn btn-ghost" download>Download résumé</a>` : ''}`);
   fill('contact-email', `<a href="mailto:${email}">${email}</a>`);
+  fill('contact-location', k.location || '');
   fill('footer-location', k.location);
+  document.querySelectorAll('[data-resume]').forEach((a) => {
+    if (k.resume) {
+      a.href = k.resume;
+      a.setAttribute('download', '');
+    } else {
+      a.remove();
+    }
+  });
 
   // Number visible sections 01, 02, ...
   document.querySelectorAll('.section-label span').forEach((s, i) => { s.textContent = String(i + 1).padStart(2, '0'); });

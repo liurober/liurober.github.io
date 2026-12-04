@@ -23,13 +23,19 @@
 
   <header class="nav">
     <a href="index.html#top" class="logo">RL<span>.</span></a>
-    <nav>
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+      <span class="nav-toggle-bar" aria-hidden="true"></span>
+      <span class="nav-toggle-bar" aria-hidden="true"></span>
+      <span class="nav-toggle-bar" aria-hidden="true"></span>
+    </button>
+    <nav id="site-nav">
       <a href="#about">About</a>
       <a href="#experience">Experience</a>
-      <a href="#accomplishments">Impact</a>
+      <a href="#accomplishments" class="nav-desktop-only">Impact</a>
       <a href="projects.html">Projects</a>
       <a href="#writing" data-nav="writing">Writing</a>
-      <a href="#stack">Stack</a>
+      <a href="#stack" class="nav-desktop-only">Stack</a>
+      <a href="assets/resume/Robert_Liu_Resume.pdf" class="nav-resume" data-resume download>Résumé</a>
       <a href="#contact" class="nav-cta">Contact</a>
     </nav>
   </header>
@@ -39,9 +45,10 @@
       <div class="hero-panel">
         <p class="eyebrow" id="hero-eyebrow">Operations &amp; Strategy · Program Management</p>
         <h1 id="hero-headline">I turn slow, manual processes into systems and frameworks that scale, like cutting a <em>144-day deal cycle to 20.</em></h1>
-        <p class="lede" id="hero-lede">I'm Rob Liu. For 10 years across AWS, Amazon Leo (fka Project Kuiper), and Kaiser Permanente, I've redesigned slow processes, automated the manual work, and launched programs from zero to one.</p>
+        <p class="lede" id="hero-lede">I'm Rob Liu. For 10 years across AWS, Amazon Leo (formerly Project Kuiper), and Kaiser Permanente, I've redesigned slow processes, automated the manual work, and launched programs from zero to one.</p>
         <div class="hero-actions">
           <a href="projects.html" class="btn btn-primary">View projects</a>
+          <a href="assets/resume/Robert_Liu_Resume.pdf" class="btn btn-ghost" data-resume download>Download résumé</a>
           <a href="#contact" class="btn btn-ghost">Get in touch</a>
         </div>
       </div>
@@ -54,7 +61,7 @@
         <div class="about-panel">
           <h2 id="about-heading">10 years of turning complexity into systems that scale.</h2>
           <div class="about-copy" id="about-copy">
-            <p>I'm an operations and program leader. I build systems and frameworks that scale, and AI tools and agents that take the manual work out of the way. At Amazon Leo, I lead a global deal program that cut cycle time from 144 days to 20 and reached 60% adoption in year one. My work has delivered $200M+ in measurable revenue impact.</p>
+            <p>I'm an operations and program leader. I build systems and frameworks that scale, and AI tools and agents that take the manual work out of the way. At Amazon Leo, I lead the global deal acceleration program. My work has delivered $200M+ in measurable revenue impact.</p>
             <p>Outside work, I'm an avid reader, a home cook, an investor, and a new dad. I speak English and Mandarin natively.</p>
           </div>
         </div>
@@ -116,6 +123,7 @@
       <p class="lede" id="contact-sub"></p>
       <div class="hero-actions" id="contact-actions"></div>
       <p class="contact-email" id="contact-email"></p>
+      <p class="contact-location" id="contact-location"></p>
     </section>
   </main>
 
@@ -123,6 +131,7 @@
 
   <script src="content.js"></script>
   <script src="assets/js/render.js"></script>
+  <script src="assets/js/nav.js"></script>
   <script src="assets/js/waves.js"></script>
 </body>
 </html>

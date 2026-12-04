@@ -23,13 +23,19 @@
 
   <header class="nav">
     <a href="index.html#top" class="logo">RL<span>.</span></a>
-    <nav>
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+      <span class="nav-toggle-bar" aria-hidden="true"></span>
+      <span class="nav-toggle-bar" aria-hidden="true"></span>
+      <span class="nav-toggle-bar" aria-hidden="true"></span>
+    </button>
+    <nav id="site-nav">
       <a href="index.html#about">About</a>
       <a href="index.html#experience">Experience</a>
-      <a href="index.html#accomplishments">Impact</a>
+      <a href="index.html#accomplishments" class="nav-desktop-only">Impact</a>
       <a href="projects.html" class="active">Projects</a>
       <a href="writing.html" data-nav="writing">Writing</a>
-      <a href="index.html#stack">Stack</a>
+      <a href="index.html#stack" class="nav-desktop-only">Stack</a>
+      <a href="assets/resume/Robert_Liu_Resume.pdf" class="nav-resume" data-resume download>Résumé</a>
       <a href="index.html#contact" class="nav-cta">Contact</a>
     </nav>
   </header>
@@ -48,6 +54,7 @@
 
   <script src="content.js"></script>
   <script src="assets/js/render.js"></script>
+  <script src="assets/js/nav.js"></script>
   <script src="assets/js/demos.js"></script>
   <script src="assets/js/waves.js"></script>
 </body>

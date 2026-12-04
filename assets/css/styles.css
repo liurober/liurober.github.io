@@ -45,6 +45,33 @@ body {
 .nav nav a:hover { color: var(--coral); }
 .nav .nav-cta { color: var(--white); background: var(--blue); padding: 8px 16px; border-radius: 999px; }
 .nav .nav-cta:hover { background: var(--coral); color: var(--white); }
+.nav-toggle {
+  display: none;
+  position: relative;
+  width: 44px;
+  height: 44px;
+  margin: -10px -8px -10px 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.nav-toggle-bar {
+  display: block;
+  position: absolute;
+  left: 11px;
+  width: 22px;
+  height: 2px;
+  background: var(--blue);
+  border-radius: 1px;
+  transition: transform .2s, opacity .2s, top .2s;
+}
+.nav-toggle-bar:nth-child(1) { top: 15px; }
+.nav-toggle-bar:nth-child(2) { top: 21px; }
+.nav-toggle-bar:nth-child(3) { top: 27px; }
+.nav.is-open .nav-toggle-bar:nth-child(1) { top: 21px; transform: rotate(45deg); }
+.nav.is-open .nav-toggle-bar:nth-child(2) { opacity: 0; }
+.nav.is-open .nav-toggle-bar:nth-child(3) { top: 21px; transform: rotate(-45deg); }
 
 main { position: relative; z-index: 1; max-width: var(--max); margin: 0 auto; padding: 0 clamp(20px, 5vw, 40px); }
 
@@ -185,6 +212,7 @@ a.project .project-tag { align-self: flex-start; }
 
 /* CONTACT email */
 .contact-email { margin-top: 22px; font-size: 1rem; }
+.contact-location { margin-top: 8px; color: var(--blue-70); font-size: 1rem; }
 .contact-email a { color: var(--blue); font-weight: 600; text-decoration: none; border-bottom: 2px solid var(--coral); }
 .contact-email a:hover { color: var(--coral); }
 .read-more { margin-top: 18px; color: var(--coral); font-weight: 600; font-size: 0.9rem; }
@@ -221,7 +249,33 @@ a.project .project-tag { align-self: flex-start; }
 }
 @media (max-width: 640px) {
   .hero-panel, .about-panel { padding: 22px 18px 24px; }
-  .nav nav a:not(.nav-cta) { display: none; }
+  .nav-toggle { display: inline-flex; }
+  .nav nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 8px clamp(20px, 5vw, 56px) 16px;
+    background: #fff;
+    border-bottom: 1px solid var(--blue-10);
+    box-shadow: 0 12px 24px rgba(11, 57, 84, 0.08);
+  }
+  .nav.is-open nav { display: flex; }
+  .nav nav a {
+    display: block;
+    padding: 12px 0;
+    font-size: 1rem;
+  }
+  .nav nav .nav-desktop-only { display: none; }
+  .nav .nav-cta {
+    align-self: flex-start;
+    margin-top: 8px;
+    text-align: center;
+  }
   .cards-3, .cards-2, .learnings, .stack { grid-template-columns: 1fr; }
   .timeline::before { left: 6px; }
   .timeline > li { grid-template-columns: 1fr; padding-left: 32px; }
