@@ -6,8 +6,8 @@
   const BLUE = [11, 57, 84];
   const CORAL = [232, 115, 90];
 
-  // Ambient motion stays on, but runs slower when the OS asks for reduced motion.
-  const SPEED = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0.5 : 1;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const SPEED = reduceMotion ? 0 : 1;
 
   // color, alpha, amplitude, wavelength, speed, vertical position (fraction of height), line width
   const waves = [
@@ -65,7 +65,8 @@
 
   window.addEventListener('resize', resize);
   resize();
-  requestAnimationFrame(draw);
+  if (reduceMotion) draw(0);
+  else requestAnimationFrame(draw);
 
   // Section reveal on scroll
   const io = new IntersectionObserver((entries) => {

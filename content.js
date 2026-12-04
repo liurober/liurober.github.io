@@ -16,16 +16,16 @@ window.CONTENT = {
   hero: {
     eyebrow: "Operations & Strategy · Program Management",
     headline: "I turn slow, manual processes into systems and frameworks that scale, like cutting a <em>144-day deal cycle to 20.</em>",
-    lede: "I'm Rob Liu. For 7 years at Amazon, I've redesigned slow processes, automated the manual work, and launched programs from zero to one.",
+    lede: "I'm Rob Liu. For 10 years across AWS, Amazon Leo (fka Project Kuiper), and Kaiser Permanente, I've redesigned slow processes, automated the manual work, and launched programs from zero to one.",
   },
 
   // ---------- About ----------
   about: {
-    heading: "10 years turning complexity into systems that scale.",
+    heading: "10 years of turning complexity into systems that scale.",
     photo: "assets/img/headshot.jpg",
     paragraphs: [
       "I'm an operations and program leader who builds programs from scratch, fixes the processes that slow teams down, and automates the manual work in between — from Kaiser Permanente to AWS to Amazon Leo (fka Project Kuiper).",
-      "I started in finance (B.S. UC Riverside, MBA Pepperdine), which taught me to spot the inefficiency hiding in the numbers. At AWS I moved from billing analytics into deal operations and led a team across APJ and the Americas. Today at Amazon Leo, I run the global deal framework that cut deal cycle time by 86%.",
+      "I started in finance (B.S. UC Riverside, MBA Pepperdine), which taught me to spot the inefficiency hiding in the numbers. At AWS, I moved from billing analytics into deal operations and led a team across APJ and the Americas. Today at Amazon Leo, I run the global deal framework that cut deal cycle time by 86%.",
       "Outside work, I'm an avid reader, a home cook who loves good food, an investor, and a new dad. I speak English and Mandarin natively.",
     ],
   },
@@ -36,7 +36,7 @@ window.CONTENT = {
       dates: "May 2024 — Present",
       title: "Technical Business Developer III, Deal Desk Manager (Programs)",
       org: "Amazon Leo (fka Project Kuiper)",
-      summary: "Built and lead the global deal acceleration program for Amazon's satellite broadband business.",
+      summary: "Built and led the global deal acceleration program for Amazon's satellite broadband business.",
       highlights: [
         "Architected the Seller-led Program across 10 countries (roadmap to 25+), cutting deal cycle time from 144 to 20 days (−86%) while maintaining compliance across Finance, Legal, Accounting, and Tax",
         "Drove 60% program adoption within one year",

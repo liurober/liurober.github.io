@@ -56,6 +56,20 @@ h1 em { font-style: normal; color: var(--coral); }
 .lede { font-size: clamp(1.05rem, 1.6vw, 1.25rem); color: var(--blue-70); max-width: 620px; font-weight: 400; }
 .hero-actions { display: flex; gap: 14px; margin-top: 40px; flex-wrap: wrap; }
 
+/* Frosted backing so the waves sit behind the intro, as they already do behind the headshot and job cards. */
+.hero-panel {
+  position: relative;
+  z-index: 1;
+  max-width: 100%;
+  padding: 32px 36px 36px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid var(--blue-10);
+  border-radius: 18px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.hero-panel .lede { max-width: 40rem; }
+
 .btn { display: inline-block; padding: 14px 26px; border-radius: 999px; font-weight: 600; font-size: 0.95rem; text-decoration: none; transition: all .2s; }
 .btn-primary { background: var(--coral); color: var(--white); }
 .btn-primary:hover { background: var(--blue); transform: translateY(-2px); }
@@ -177,7 +191,7 @@ a.project .project-tag { align-self: flex-start; }
 .footer { position: relative; z-index: 1; text-align: center; padding: 28px; font-size: 0.85rem; color: var(--blue-70); border-top: 1px solid var(--blue-10); background: rgba(255,255,255,.9); }
 
 /* Keep text legible over the bolder waves */
-.hero h1, .hero .lede, .hero .eyebrow, .about-copy p, .section-label, h2, .contact .lede, .learnings p, .learnings h3 {
+.about-copy p, .section-label, h2, .contact .lede, .learnings p, .learnings h3 {
   text-shadow: 0 0 2px #fff, 0 0 10px #fff, 0 0 18px #fff;
 }
 
@@ -194,6 +208,7 @@ a.project .project-tag { align-self: flex-start; }
   .project-detail { padding: 28px 24px; }
 }
 @media (max-width: 640px) {
+  .hero-panel { padding: 22px 18px 24px; }
   .nav nav a:not(.nav-cta) { display: none; }
   .cards-3, .cards-2, .learnings, .stack { grid-template-columns: 1fr; }
   .timeline::before { left: 6px; }
