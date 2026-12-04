@@ -6,6 +6,82 @@
   const chips = (items) => `<div class="chips">${items.map((i) => `<span>${i}</span>`).join('')}</div>`;
   const hide = (id) => { const el = $(id); if (el) el.remove(); };
 
+
+  const escapeHtml = (s) => String(s)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+
+  const inlineMd = (s) => escapeHtml(s)
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/(^|[^*])\*(?!\*)([^*]+)\*(?!\*)/g, '$1<em>$2</em>');
+
+  const mdTable = (rows) => {
+    const cells = (row) => row.split('|').slice(1, -1).map((c) => c.trim());
+    const header = cells(rows[0]);
+    const start = rows[1] && /---/.test(rows[1]) ? 2 : 1;
+    const body = rows.slice(start).map(cells);
+    return `<div class="writing-table-wrap"><table class="writing-table"><thead><tr>${
+      header.map((c) => `<th>${inlineMd(c)}</th>`).join('')
+    }</tr></thead><tbody>${
+      body.map((r) => `<tr>${r.map((c) => `<td>${inlineMd(c)}</td>`).join('')}</tr>`).join('')
+    }</tbody></table></div>`;
+  };
+
+  const mdToHtml = (md) => {
+    const lines = String(md).replace(/\r\n/g, '\n').trim().split('\n');
+    const html = [];
+    let i = 0;
+    while (i < lines.length) {
+      const line = lines[i];
+      if (line.trim() === '') { i += 1; continue; }
+      if (line.startsWith('### ')) { html.push(`<h4>${inlineMd(line.slice(4))}</h4>`); i += 1; continue; }
+      if (line.startsWith('## ')) { html.push(`<h3>${inlineMd(line.slice(3))}</h3>`); i += 1; continue; }
+      if (line.startsWith('# ')) { html.push(`<h2>${inlineMd(line.slice(2))}</h2>`); i += 1; continue; }
+      if (line.startsWith('|')) {
+        const rows = [];
+        while (i < lines.length && lines[i].startsWith('|')) { rows.push(lines[i]); i += 1; }
+        html.push(mdTable(rows));
+        continue;
+      }
+      if (/^\s*-\s+/.test(line)) {
+        const items = [];
+        while (i < lines.length && /^\s*-\s+/.test(lines[i])) {
+          items.push(lines[i].replace(/^\s*-\s+/, ''));
+          i += 1;
+        }
+        html.push(`<ul>${items.map((it) => `<li>${inlineMd(it)}</li>`).join('')}</ul>`);
+        continue;
+      }
+      const para = [];
+      while (
+        i < lines.length &&
+        lines[i].trim() !== '' &&
+        !lines[i].startsWith('#') &&
+        !lines[i].startsWith('|') &&
+        !/^\s*-\s+/.test(lines[i])
+      ) {
+        para.push(lines[i]);
+        i += 1;
+      }
+      const joined = (para.length > 1 && /^\*\*Q:/.test(para[0]))
+        ? para.map(inlineMd).join('<br>')
+        : inlineMd(para.join(' '));
+      html.push(`<p>${joined}</p>`);
+    }
+    return html.join('\n');
+  };
+
+  const writingCard = (w) => `
+    <a class="project writing" href="${w.page}">
+      <div class="project-tag">${w.tag}</div>
+      <h3>${w.title}</h3>
+      <p>${w.summary}</p>
+      <span class="read-more">Read →</span>
+    </a>`;
+
+
   // Section numbers ("01", "02"...) are assigned in page order after hidden sections are removed.
   if (!C.show.learnings) { hide('learnings'); document.querySelectorAll('[data-nav="learnings"]').forEach((a) => a.remove()); }
   if (!C.show.writing) { hide('writing'); document.querySelectorAll('[data-nav="writing"]').forEach((a) => a.remove()); }
@@ -68,6 +144,26 @@
       ${chips(p.chips)}
       ${p.link ? `<a class="btn btn-primary detail-link" href="${p.link.url}" target="_blank" rel="noopener">${p.link.label} →</a>` : ''}
     </article>`).join(''));
+
+
+  // WRITING — home and index cards
+  if (C.writing) {
+    const cards = C.writing.map(writingCard).join('');
+    fill('writing-cards', cards);
+    fill('writing-index', cards);
+
+    const articleHost = $('writing-article');
+    if (articleHost) {
+      const w = C.writing.find((x) => x.id === articleHost.dataset.writingId);
+      if (w) {
+        fill('writing-tag', w.tag);
+        fill('writing-title', w.title);
+        fill('writing-lede', w.lede);
+        articleHost.innerHTML = mdToHtml(w.body);
+        document.title = `${w.title} — Rob Liu`;
+      }
+    }
+  }
 
   // STACK
   fill('stack-list', C.stack.map((g) => `

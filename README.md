@@ -17,7 +17,9 @@ GitHub Pages republishes in about a minute.
 | Change headline / intro | `hero` |
 | Add a job | add a block to the top of `experience` |
 | Add a project | add a block to `projects` (remove `placeholder: true` once detailed) |
+| Add a case study or writing sample | add a block to `writing` |
 | Show Learnings section | `show.learnings: true` |
+| Show Writing section | `show.writing: true` |
 | Hide / show résumé download | `contact.resume` ("" hides it) |
 
 ## Rebuild the résumé PDF
@@ -42,6 +44,8 @@ Then open http://localhost:8920.
 
 - `index.html` — home page (structure only)
 - `projects.html` — project detail page
+- `writing.html` — writing index
+- `writing-*.html` — individual case studies and writing samples
 - `content.js` — **all content**
 - `assets/js/render.js` — fills pages from `content.js`
 - `assets/js/waves.js` — animated background
