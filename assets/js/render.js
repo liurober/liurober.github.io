@@ -130,6 +130,17 @@
       <span class="read-more">Details →</span>
     </a>`).join(''));
 
+  const projectBlocks = (p) => {
+    if (p.body) return mdToHtml(p.body);
+    const block = (heading, text) => text ? `<h3>${heading}</h3><p>${text}</p>` : '';
+    return [
+      block('Problem', p.problem || p.story),
+      block('What I built', p.built),
+      block('How', p.how),
+      block('Results', p.results || p.result),
+    ].join('');
+  };
+
   // PROJECTS — detail page
   fill('projects-detail', C.projects.map((p) => `
     <article class="project-detail reveal" id="${p.id}">
@@ -137,9 +148,7 @@
       <h2>${p.title}</h2>
       <p class="lede">${p.summary}</p>
       ${p.placeholder ? '<p class="coming-soon">Full case study coming soon.</p>' : ''}
-      ${p.story ? `<h3>Why I built it</h3><p>${p.story}</p>` : ''}
-      ${p.how ? `<h3>How it works</h3><p>${p.how}</p>` : ''}
-      ${p.result ? `<h3>Result</h3><p>${p.result}</p>` : ''}
+      ${projectBlocks(p)}
       ${p.demo ? `<div class="demo" data-demo="${p.demo}"${p.demoPage ? ` data-demo-page="${p.demoPage}"` : ''} data-demo-slot></div>` : ''}
       ${chips(p.chips)}
       ${p.link ? `<a class="btn btn-primary detail-link" href="${p.link.url}" target="_blank" rel="noopener">${p.link.label} →</a>` : ''}

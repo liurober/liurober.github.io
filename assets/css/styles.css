@@ -170,6 +170,14 @@ a.project .project-tag { align-self: flex-start; }
 .project-detail .lede { margin-bottom: 8px; }
 .project-detail h3 { margin-top: 26px; color: var(--coral); font-size: 0.85rem; letter-spacing: 0.12em; text-transform: uppercase; }
 .project-detail p { color: var(--blue-70); max-width: 720px; }
+.project-detail ul, .project-detail ol {
+  margin: 0 0 1.2em;
+  padding-left: 1.2em;
+  color: var(--blue-70);
+  max-width: 720px;
+}
+.project-detail li { margin-bottom: 8px; }
+.project-detail li::marker { color: var(--coral); }
 .project-detail .chips { margin-top: 26px; }
 .detail-link { margin-top: 26px; }
 .coming-soon { margin-top: 14px; font-style: italic; color: var(--blue-70); }
@@ -277,6 +285,9 @@ a.project .project-tag { align-self: flex-start; }
   vertical-align: top;
 }
 .writing-index { padding-bottom: 120px; }
+.writing-lede { margin: -28px 0 36px; max-width: 620px; }
+.lede a { color: var(--coral); font-weight: 600; text-decoration: none; }
+.lede a:hover { text-decoration: underline; }
 #writing-tag:empty { display: none; }
 
 @media (max-width: 640px) {
