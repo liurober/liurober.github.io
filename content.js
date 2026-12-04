@@ -156,7 +156,7 @@ window.CONTENT = {
     {
       id: "seller-led",
       tag: "Program",
-      title: "Amazon Leo Seller-Led Program",
+      title: "Amazon Leo Seller-led Program",
       summary: "A global deal acceleration framework that cut deal cycle time 86%, from 144 days to 20, across 10 countries.",
       chips: ["Program design", "Quote-to-contract", "Global rollout"],
       placeholder: false,
