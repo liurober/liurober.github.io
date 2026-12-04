@@ -24,9 +24,8 @@ window.CONTENT = {
     heading: "10 years of turning complexity into systems that scale.",
     photo: "assets/img/headshot.jpg",
     paragraphs: [
-      "I'm an operations and program leader who builds programs from scratch, fixes the processes that slow teams down, and automates the manual work in between — from Kaiser Permanente to AWS to Amazon Leo (fka Project Kuiper).",
-      "I started in finance (B.S. UC Riverside, MBA Pepperdine), which taught me to spot the inefficiency hiding in the numbers. At AWS, I moved from billing analytics into deal operations and led a team across APJ and the Americas. Today at Amazon Leo, I run the global deal framework that cut deal cycle time by 86%.",
-      "Outside work, I'm an avid reader, a home cook who loves good food, an investor, and a new dad. I speak English and Mandarin natively.",
+      "I'm an operations and program leader. I build systems and frameworks that scale, and AI tools and agents that take the manual work out of the way. At Amazon Leo, I lead a global deal program that cut cycle time from 144 days to 20 and reached 60% adoption in year one. My work has delivered $200M+ in measurable revenue impact.",
+      "Outside work, I'm an avid reader, a home cook, an investor, and a new dad. I speak English and Mandarin natively.",
     ],
   },
 

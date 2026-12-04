@@ -56,8 +56,9 @@ h1 em { font-style: normal; color: var(--coral); }
 .lede { font-size: clamp(1.05rem, 1.6vw, 1.25rem); color: var(--blue-70); max-width: 620px; font-weight: 400; }
 .hero-actions { display: flex; gap: 14px; margin-top: 40px; flex-wrap: wrap; }
 
-/* Frosted backing so the waves sit behind the intro, as they already do behind the headshot and job cards. */
-.hero-panel {
+/* Frosted backing so the waves sit behind the intro and About copy, as they already do behind the headshot and job cards. */
+.hero-panel,
+.about-panel {
   position: relative;
   z-index: 1;
   max-width: 100%;
@@ -69,6 +70,9 @@ h1 em { font-style: normal; color: var(--coral); }
   -webkit-backdrop-filter: blur(10px);
 }
 .hero-panel .lede { max-width: 40rem; }
+.about-panel h2,
+.about-panel .about-copy p { text-shadow: none; }
+.about-panel .about-copy p:last-child { margin-bottom: 0; }
 
 .btn { display: inline-block; padding: 14px 26px; border-radius: 999px; font-weight: 600; font-size: 0.95rem; text-decoration: none; transition: all .2s; }
 .btn-primary { background: var(--coral); color: var(--white); }
@@ -208,7 +212,7 @@ a.project .project-tag { align-self: flex-start; }
   .project-detail { padding: 28px 24px; }
 }
 @media (max-width: 640px) {
-  .hero-panel { padding: 22px 18px 24px; }
+  .hero-panel, .about-panel { padding: 22px 18px 24px; }
   .nav nav a:not(.nav-cta) { display: none; }
   .cards-3, .cards-2, .learnings, .stack { grid-template-columns: 1fr; }
   .timeline::before { left: 6px; }
