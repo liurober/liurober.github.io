@@ -235,9 +235,16 @@ a.project .project-tag { align-self: flex-start; }
   text-shadow: 0 0 2px #fff, 0 0 10px #fff, 0 0 18px #fff;
 }
 
-/* REVEAL */
+/* REVEAL
+   Hidden only as a progressive enhancement. If JS never runs, html.no-js,
+   <noscript>, and prefers-reduced-motion keep the content visible. If the
+   observer never fires, waves.js adds .visible as a timeout fallback. */
 .reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s ease, transform .8s ease; }
-.reveal.visible { opacity: 1; transform: none; }
+.reveal.visible,
+html.no-js .reveal {
+  opacity: 1;
+  transform: none;
+}
 
 /* RESPONSIVE */
 @media (max-width: 900px) {

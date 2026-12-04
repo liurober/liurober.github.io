@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
   <meta charset="UTF-8">
+  <script>document.documentElement.classList.remove('no-js');</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Revenue Assurance Proposal for Hybrid Billing — Rob Liu</title>
   <meta name="description" content="Writing sample: an outside-in revenue assurance proposal for hybrid subscription-and-usage billing.">
@@ -17,6 +18,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/styles.css">
+  <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 </head>
 <body>
   <canvas id="waves" aria-hidden="true"></canvas>
@@ -44,11 +46,49 @@
     <section class="page-head">
       <a href="writing.html" class="back">← Back to writing</a>
       <div class="section-label"><span></span> Writing</div>
-      <div class="project-tag" id="writing-tag"></div>
-      <h1 id="writing-title"></h1>
-      <p class="lede" id="writing-lede"></p>
+      <div class="project-tag" id="writing-tag">Writing sample</div>
+      <h1 id="writing-title">Revenue Assurance Proposal for Hybrid Billing</h1>
+      <p class="lede" id="writing-lede">Writing sample: how I think about a problem from the outside in</p>
     </section>
-    <article class="project-detail writing-article reveal" id="writing-article" data-writing-id="revenue-assurance"></article>
+    <article class="project-detail writing-article reveal" id="writing-article" data-writing-id="revenue-assurance">
+<h3>Purpose</h3>
+<p>Consider a company running a hybrid subscription-and-usage model, where customers pay a recurring subscription fee plus charges based on how much they use. One problem that can quietly grow in this model is hidden metering and billing errors that are never caught. This proposal is my outside-in view of where those errors are likely to sit, and how I would measure and control them.</p>
+<p>My core argument is that most order-to-cash controls are designed around errors customers report, while the costliest errors are the ones nobody reports, starting with underbilling. I wrote this without access to the company's systems or data, so I've listed my assumptions up front. I expect some of them are wrong.</p>
+<h3>Assumptions</h3>
+<p>The last column shows how the proposal changes if an assumption doesn't hold.</p>
+<div class="writing-table-wrap"><table class="writing-table"><thead><tr><th>Assumption</th><th>Basis</th><th>If wrong</th></tr></thead><tbody><tr><td>Enterprise agreements include private rates, committed spend or prepaid credits that reach billing through at least one manual step.</td><td>Inferred</td><td>The risk shifts from entry error to rule drift. The controls are the same.</td></tr><tr><td>Per-unit usage charges are small and volume is high, so individual errors fall below dispute and materiality thresholds.</td><td>Inferred</td><td>Larger errors would already surface through disputes, which weakens the case.</td></tr><tr><td>The price list changes often, and each new product or pricing dimension requires metering and rating updates.</td><td>Inferred</td><td>Lower urgency. Phase 3 becomes optional.</td></tr><tr><td>Some usage is sold or delivered through third-party partners or marketplaces, including marketplace private offers.</td><td>Inferred</td><td>Partner reconciliation drops out of scope.</td></tr><tr><td>Current controls are mostly reactive (disputes, credit memos, system-to-system reconciliations at close). No one routinely recalculates charges from raw usage and contract terms.</td><td>Inferred; the core assumption</td><td>If independent re-rating already exists, the proposal becomes extending its coverage.</td></tr><tr><td>Some private-rate agreements include price protection, so public price cuts should flow through to the customer's rate.</td><td>Inferred; common in enterprise software</td><td>Price cuts drop out as a failure point.</td></tr></tbody></table></div>
+<h3>Problem</h3>
+<p>The errors that worry me are the ones that don't get reported. A unit of usage billed at the wrong tier, or a retried request counted twice, can be worth a fraction of a cent, well below any dispute or materiality threshold. When the error runs in the customer's favor, nobody has a reason to raise it. These errors also tend to sit between systems. Each team reconciles its step against the next one and passes, but no one checks the final invoice against both the contract and the raw usage. As an illustrative example, at a 0.1% error rate, that gap is worth $1M a year for every $1B of usage revenue.</p>
+<p>Private rates are the riskiest spot, because they're the one part of pricing someone enters by hand. Once a rate is in billing, it must hold up through renewals and amendments, stack correctly with volume and usage-type discounts, and, where the contract includes price protection, follow public price cuts down. A miss at any of those points is usually a few percent per invoice. Because it repeats every billing cycle, it also throws off the customer's committed-spend balance: they burn through the commitment faster or slower than the contract intends.</p>
+<p>Product launches add to the exposure. Each new product or pricing dimension creates rate-card entries that every existing contract must map to. A contract that says &quot;all products&quot; can easily meet a billing configuration built per SKU, and that mismatch shows up right as usage ramps.</p>
+<h3>Recommendation</h3>
+<p>I recommend adopting revenue assurance as a standing order-to-cash control. Telecom carriers built the discipline as high-volume usage billing scaled, and the TM Forum later codified it. Its core mechanism is independent re-rating: recalculating what each customer should have been billed and comparing the result to what was invoiced and recognized.</p>
+<p>Independence is what makes it work. The engine recalculates each bill from the original sources: usage logs from the platform, terms from the signed contract, and the published price list. Its pricing rules are written from the contract and pricing policy, not copied from the billing code, so it won't repeat billing's mistakes. Results are compared at the account, day and product level, because offsetting errors cancel out in a monthly total.</p>
+<p>I would phase the work so that each step is justified by what the previous one finds.</p>
+<h4>Phase 1: Size the problem (first 60 days)</h4>
+<p>The first step is to find out how big the problem is. I'd pick a sample of accounts with negotiated terms and pull their private rates out of the contracts into a simple register. Each entry would record the rate itself, what it covers, when it starts and ends, any price protection, and how it stacks with other discounts. Someone from the deal desk should check each entry, because the re-rating engine can only verify terms it can read. Then I'd re-rate those accounts, along with a slice of standard usage-based billing, and compare the results to what was invoiced and booked as revenue.</p>
+<p>The output is a measured error rate, the dollars involved in each direction, and a short list of root causes. A billing analyst, a data engineer and a deal desk lead could do this with read-only access, so nothing in production billing changes. One thing must happen before any results are shared: Finance, Legal and Sales need to agree on how historical errors will be handled. That policy is much easier to set before anyone has seen a seven-figure finding. I'd move to Phase 2 if the annualized leakage in either direction is larger than the cost of running the control, or if any root cause turns out to be systemic, since those errors grow with volume.</p>
+<h4>Phase 2: Make detection continuous (60–150 days)</h4>
+<p>If Phase 1 justifies it, the next step is to turn the one-time exercise into a check that runs every billing cycle. I'd start with whichever segments showed the most errors and expand from there. When the engine finds a variance above tolerance, it goes into a queue with a named owner and a deadline for resolving it. This is also the right time to add reconciliation for partner and marketplace usage, where the numbers come from someone else's system. By the end of this phase, the control should be part of the monthly close, with one person accountable for contract-to-cash accuracy from start to finish.</p>
+<h4>Phase 3: Build it into launches (150+ days)</h4>
+<p>The last step is to stop new errors at the source. New products and pricing changes are where new errors tend to come in, so billing readiness belongs on the launch checklist with everything else. Before a new product or pricing dimension reaches general availability, three things should be true:</p>
+<ul><li>Its rate-card entries are in place.</li><li>There's a clear rule for how existing private rates apply to it.</li><li>Its re-rating test cases pass.</li></ul>
+<p>Done well, this adds very little time to a launch. It also protects the window when usage ramps fastest and errors are most expensive.</p>
+<h3>Success Metrics</h3>
+<p>Baselines come from Phase 1. After that, I'd report monthly to Finance leadership, split by chain step and by direction, because netting overbilling against underbilling hides both.</p>
+<div class="writing-table-wrap"><table class="writing-table"><thead><tr><th>Metric</th><th>What it measures</th><th>Target</th></tr></thead><tbody><tr><td>Detection rate (headline)</td><td>Share of errors found by the control before a customer reports them</td><td>Set from Phase 1 baseline</td></tr><tr><td>Time to detect</td><td>Median time from when an error is introduced to when it's found</td><td>Within one billing cycle</td></tr><tr><td>Error rate</td><td>Variance as a % of billed revenue, with under- and overbilling reported separately</td><td>Set from Phase 1 baseline</td></tr><tr><td>Coverage</td><td>Share of billed revenue under continuous re-rating</td><td>Up each quarter; 100% of private-rate accounts in the register</td></tr><tr><td>Launch readiness</td><td>Pricing launches with validated re-rating test cases</td><td>100%</td></tr></tbody></table></div>
+<h3>Risks &amp; Mitigations</h3>
+<p><strong>Re-rating engine accuracy.</strong> The checker can make mistakes too. It might flag problems that aren't real and send analysts chasing them, or it might make the same mistake billing makes and miss a real error. Before trusting it, I'd test it two ways. First, work out the correct bill by hand for a few real contracts, get Finance and the deal team to agree on the answer, and confirm the engine matches. Second, run it on past months where credit memos were already issued for billing errors. If it can't find mistakes we've already corrected, it isn't ready. I'd also check usage counts against a second, independent system, so one bad data feed can't fool both billing and the checker. Most important, the engine can only raise a flag. It can't change a bill, and every fix still goes through the normal billing approval process, so a wrong flag costs time but never money. During Phase 1, I'd track how often the engine itself causes a mismatch, and I wouldn't expand it until that rate is low enough to trust.</p>
+<p><strong>Data sensitivity.</strong> This work involves customer usage data and confidential pricing. The engine only needs basic billing facts: the account, the product, the usage quantity, the time and the price. It never needs to see the content of what customers did on the platform. Access to the private rate list should be limited to the people who need it.</p>
+<p><strong>Ownership.</strong> Four teams each own a piece of the billing process: Finance, billing engineering, Product and the deal team. One person should be accountable for whether the final bill is right, but each team keeps ownership of its own piece and fixes the issues that land there. Results should be reported by step in the process, not by team, so the check feels like help rather than blame.</p>
+<h3>FAQ</h3>
+<p><strong>Q: What happens when underbilling is found? Do you back-bill the customer?</strong><br>Agree on the policy before Phase 1 results come in, so one large finding doesn't set it. The realistic options are correcting going forward, back-billing within contract terms, or absorbing the difference. The right answer depends on contract rights, materiality, revenue recognition and the relationship. For strategic accounts, I'd generally correct going forward and have a direct conversation with the customer. Overbilling should always be credited proactively.</p>
+<p><strong>Q: Won't the external audit or SOX testing catch this?</strong><br>Probably not. Audit testing is scoped to materiality, and these errors sit below it.</p>
+<p><strong>Q: What if Phase 1 finds very little?</strong><br>That's still a useful outcome. It gives auditors and enterprise customers evidence that billing is sound, and the private rate register stays in place. The check could then run annually instead of continuously.</p>
+<p><strong>Q: Who should own the control?</strong><br>Finance, through revenue accounting or O2C. The check should sit outside the team that produces the bill. Billing engineering, Product and the deal team continue to own their steps and resolve the exceptions routed to them.</p>
+<h3>Closing Note</h3>
+<p>The fastest way to test this proposal is to check the assumptions above, particularly whether any independent re-rating exists today.</p>
+    </article>
   </main>
 
   <footer class="footer">© <span id="year"></span> Rob Liu · <span id="footer-location"></span></footer>

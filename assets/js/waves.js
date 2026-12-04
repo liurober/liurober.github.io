@@ -68,9 +68,18 @@
   if (reduceMotion) draw(0);
   else requestAnimationFrame(draw);
 
-  // Section reveal on scroll
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
-  }, { threshold: 0.12 });
-  document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+  // Section reveal on scroll. threshold 0 so a tall article (taller than
+  // the viewport) can still intersect and become visible. If the observer
+  // never fires, show everything after a short fallback.
+  const revealNow = (el) => el.classList.add('visible');
+  const reveals = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) {
+    reveals.forEach(revealNow);
+  } else {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { revealNow(e.target); io.unobserve(e.target); } });
+    }, { threshold: 0 });
+    reveals.forEach((el) => io.observe(el));
+    setTimeout(() => reveals.forEach(revealNow), 1200);
+  }
 })();

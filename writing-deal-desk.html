@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
   <meta charset="UTF-8">
+  <script>document.documentElement.classList.remove('no-js');</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Deal Desk Automation and AI Validations — Rob Liu</title>
   <meta name="description" content="A vision — not yet built — for moving the deal desk from manual review to automation and AI validations.">
@@ -17,6 +18,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/styles.css">
+  <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 </head>
 <body>
   <canvas id="waves" aria-hidden="true"></canvas>
@@ -44,11 +46,21 @@
     <section class="page-head">
       <a href="writing.html" class="back">← Back to writing</a>
       <div class="section-label"><span></span> Writing</div>
-      <div class="project-tag" id="writing-tag"></div>
-      <h1 id="writing-title"></h1>
-      <p class="lede" id="writing-lede"></p>
+      <div class="project-tag" id="writing-tag">Vision</div>
+      <h1 id="writing-title">Deal Desk: From Manual Review to Automation and AI Validations</h1>
+      <p class="lede" id="writing-lede">Operating model · Intake and approvals · AI tooling</p>
     </section>
-    <article class="project-detail writing-article reveal" id="writing-article" data-writing-id="deal-desk"></article>
+    <article class="project-detail writing-article reveal" id="writing-article" data-writing-id="deal-desk">
+<h3>Problem</h3>
+<p>Even after a seller-led framework is in place, the deal desk still spends time on work that doesn't need their judgment. Someone still checks whether each request is complete and consistent. Legal still redrafts terms that have been written before. Sellers still come to the desk with the same questions. And reporting still depends on manual data pulls.</p>
+<h3>The vision</h3>
+<p>The seller-led model showed that agreeing on the standard once lets sellers close standard deals on their own. The next step is to take the remaining manual work off the desk: checking requests, redrafting familiar terms, answering repeat questions, and pulling reports.</p>
+<p>AI-powered validations would catch issues before a human sees a request. A standard-terms library, seller-facing AI tools, and automated reporting would take the rest of that routine work off the desk.</p>
+<h3>How it would work</h3>
+<ul><li><strong>AI-powered validations at intake.</strong> Before anyone on the deal desk reviews a request, automated and AI-powered checks would test it for completeness, consistency, and policy fit, and surface what needs attention. Classification and routing could be AI-assisted as well, so the desk isn't spending time deciding what kind of request it is.</li><li><strong>A standard-terms library.</strong> Maintained with Legal, a library of common custom requests and their approved language would let Legal stop drafting the same terms repeatedly.</li><li><strong>AI tools for sellers.</strong> A deal Q&amp;A assistant would answer routine questions, and a pre-submission qualification check would catch issues before the request is sent.</li><li><strong>Automated reporting.</strong> Deal velocity, approval times, and adoption would come from one source of truth, instead of manual data pulls.</li></ul>
+<h3>What success would look like</h3>
+<ul><li>Incomplete, inconsistent, or off-policy requests get flagged before a person reviews them.</li><li>Legal spends its time on language that is actually new, not on rewriting terms that already exist.</li><li>Sellers get answers and a qualification check without waiting on the desk.</li><li>Deal velocity, approval times, and adoption are visible without manual data pulls.</li></ul>
+    </article>
   </main>
 
   <footer class="footer">© <span id="year"></span> Rob Liu · <span id="footer-location"></span></footer>
